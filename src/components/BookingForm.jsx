@@ -11,6 +11,8 @@ import { appointmentService } from "../services/appointmentService";
 
 const BookingForm = ({ preselectedService, onSuccess, onError }) => {
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState(1); // 1: Fill details & get OTP, 2: Enter OTP
+  const [otp, setOtp] = useState('');
   const [formData, setFormData] = useState({
     userName: "",
     userPhone: "",
@@ -49,17 +51,64 @@ const BookingForm = ({ preselectedService, onSuccess, onError }) => {
     return slots;
   };
 
-  const handleSubmit = async (e) => {
+  // Step 1: Request OTP from backend instead of directly creating appointment
+  const handleSendOtp = async (e) => {
     e.preventDefault();
-    setLoading(true);
+    if (!formData.userPhone || formData.userPhone.length < 10) {
+      onError?.("Please enter a valid 10-digit mobile number.");
+      return;
+    }
 
+    setLoading(true);
     try {
-      const response = await appointmentService.create(formData);
-      if (response.success) {
-        onSuccess?.(response.data);
+      const response = await fetch('https://alchemistglowstudiobackend.onrender.com/api/otp/sent-otp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: formData.userPhone })
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        onsuccess?.({ message: "OTP sent successfully to your mobile number!" });
+        setStep(2); // Move to OTP verification screen
+      } else {
+        onerror?.(data.message || "Failed to send OTP.");
       }
     } catch (error) {
-      onError?.(error.message);
+      console.error("Error sending OTP:", error);
+      onerror?.("Network error while sending OTP.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Step 2: Verify OTP and finalize booking via backend
+  const handleVerifyAndBook = async (e) => {
+    e.preventDefault();
+    if (!otp || otp.length !== 6) {
+      onerror?.("Please enter the valid 6-digit OTP code.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      const response = await fetch('https://alchemistglowstudiobackend.onrender.com/api/otp/verify-and-book', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ phone: formData.userPhone, otp: otp, bookingDetails: formData })
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        onsuccess?.(data.data || { message: "Appointment booked successfully!" });
+        setStep(1);
+        setOtp('');
+      } else {
+        onerror?.(data.message || "Invalid OTP code entered.");
+      }
+    } catch (error) {
+      console.error("Error verifying OTP:", error);
+      onerror?.("Server error during verification.");
     } finally {
       setLoading(false);
     }

@@ -2,7 +2,7 @@ import React from "react";
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 
-const ProtectedRoute = ({ children }) => {
+const ProtectedRoute = ({ children, requireRole = "admin" }) => {
     const { user, loading } = useAuth();
 
     if (loading) {
@@ -13,8 +13,8 @@ const ProtectedRoute = ({ children }) => {
         );
     }
 
-    if (!user) {
-        return <Navigate to="/admin-login" replace />;
+    if (!user || user.role !== requireRole) {
+        return <Navigate to={requireRole === "admin" ? "/admin-login" : "/"} replace />;
     }
 
     return children;

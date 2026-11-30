@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const Hero = () => {
     return (
-        <section className="relative min-h-[85vh] flex items-center justify-center bg-linear-to-b from-dark-900 to-black overflow-hidden">
+        <section className="relative min-h-[85vh] flex items-center justify-center bg-linear-to-b from-pink-900 to-pink overflow-hidden">
             {/* Background Glow Effects */}
             <div className="absolute inset-0 opacity-10">
                 <div className="absolute top-20 left-20 w-64 h-64 bg-gold-500 rounded-full blur-3xl"></div>

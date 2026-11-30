@@ -16,21 +16,32 @@
   --color-gold-800: #664a12;
   --color-gold-900: #452c09;
 
-  --color-dark-50: #fff5f7;
-  --color-dark-100: #fde8ed;
-  --color-dark-200: #fbcada;
-  --color-dark-300: #f6a5bc;
-  --color-dark-400: #ef7798;
-  --color-dark-500: #e34d75;
-  --color-dark-600: #cd3159;
-  --color-dark-700: #ab2246;
-  --color-dark-800: #8d1e3a;
-  --color-dark-900: #4a0d1e;
+  --color-charcoal-50: #f6f6f7;
+  --color-charcoal-100: #e3e4e6;
+  --color-charcoal-200: #c7c9cd;
+  --color-charcoal-300: #a1a4ab;
+  --color-charcoal-400: #767a82;
+  --color-charcoal-500: #555860;
+  --color-charcoal-600: #3a3d43;
+  --color-charcoal-700: #24262a;
+  --color-charcoal-800: #16171a;
+  --color-charcoal-900: #0d0e10;
+
+  --color-crimson-50: #fff1f2;
+  --color-crimson-100: #ffe1e4;
+  --color-crimson-200: #ffc7cd;
+  --color-crimson-300: #ffa0aa;
+  --color-crimson-400: #ff6978;
+  --color-crimson-500: #f4364c;
+  --color-crimson-600: #dc143c;
+  --color-crimson-700: #b80d2f;
+  --color-crimson-800: #960b27;
+  --color-crimson-900: #750920;
 }
 
 @layer base {
   body {
-    @apply bg-dark-900 text-white font-inter antialiased;
+    @apply bg-charcoal-900 text-white font-inter antialiased;
   }
 }
 
@@ -43,27 +54,31 @@
     @apply text-transparent bg-clip-text bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600;
   }
 
+  .crimson-gradient {
+    @apply bg-gradient-to-r from-crimson-500 via-crimson-600 to-crimson-700;
+  }
+
   .btn-primary {
-    @apply bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-dark-900 font-semibold px-6 py-3 rounded-lg
-          hover:shadow-lg hover:shadow-gold-500/30 transition-all duration-300
+    @apply bg-gradient-to-r from-gold-400 via-gold-500 to-gold-600 text-charcoal-900 font-semibold px-6 py-3 rounded-lg
+          hover:shadow-lg hover:shadow-crimson-600/35 hover:ring-1 hover:ring-crimson-500 transition-all duration-300
           transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed;
   }
 
   .btn-secondary {
-    @apply border-2 border-gold-500/50 text-gold-400 px-6 py-3 rounded-lg
-          hover:bg-gold-500/10 transition-all duration-300;
+    @apply border-2 border-crimson-600 text-gold-400 px-6 py-3 rounded-lg
+          hover:bg-crimson-600/15 hover:border-gold-400 transition-all duration-300;
   }
 
   .service-card {
-    @apply bg-dark-800/50 backdrop-blur-sm border border-gold-500/20
-          rounded-xl p-6 hover:border-gold-500/60 transition-all duration-300
-          hover:shadow-xl hover:shadow-gold-500/10 cursor-pointer;
+    @apply bg-charcoal-800 border border-gold-500/20
+              rounded-xl p-6 hover:border-crimson-500 transition-all duration-300
+              hover:shadow-xl hover:shadow-black/60 cursor-pointer;
   }
 
   .input-field {
-    @apply w-full px-4 py-3 bg-dark-700 border border-gold-500/30 rounded-lg
-          text-white placeholder-gray-400 focus:outline-none focus:border-gold-500
-          transition-colors;
+    @apply w-full px-4 py-3 bg-charcoal-700 border border-gold-500/30 rounded-lg
+          text-white placeholder-gray-400 focus:outline-none focus:border-crimson-500
+          focus:ring-1 focus:ring-crimson-500/50 transition-colors;
   }
 
   .label-text {
@@ -77,16 +92,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #1a1a1a;
+  background: #0d0e10;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #d7b743, #c9a52d);
+  background: linear-gradient(to bottom, #dc143c, #c9a52d);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #e1c972, #d7b743);
+  background: linear-gradient(to bottom, #f4364c, #e1c972);
 }
 
 /* Animations */
@@ -120,7 +135,7 @@
 
 /* Loading Shimmer */
 .shimmer {
-  background: linear-gradient(90deg, transparent 0%, rgba(215, 183, 67, 0.05) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(220, 20, 60, 0.14) 40%, rgba(215, 183, 67, 0.14) 60%, transparent 100%);
   background-size: 200% auto;
   animation: shimmer 2s linear infinite;
 }

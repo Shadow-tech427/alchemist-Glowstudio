@@ -11,7 +11,7 @@ const Home = () => {
         <MainLayout>
             <Hero />
 
-            <section id="services" className="py-20 bg-black-800/30">
+            <section id="services" className="py-20 bg-charcoal-800">
                 <div className="container mx-auto px-4">
                     <SectionHeading
                         title="Our Services"

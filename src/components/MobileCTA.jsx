@@ -4,7 +4,7 @@ import { FaPhone, FaWhatsapp } from "react-icons/fa";
 
 const MobileCTA = () => {
     return (
-        <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-black-800/95 backdrop-blur-sm border-t border-gold-500/20 p-3">
+        <div className="fixed bottom-0 left-0 right-0 z-40 md:hidden bg-pink-800/95 backdrop-blur-sm border-t border-gold-500/20 p-3">
             <div className="flex items-center justify-around gap-2">
                 <a
                     href="tel:+919356434353"

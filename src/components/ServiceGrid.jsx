@@ -34,7 +34,7 @@ const ServiceGrid = () => {
                         onClick={() => setActiveCategory(cat.id)}
                         className={`px-6 py-2 rounded-full border-2 transition-all duration-300 ${
                             activeCategory === cat.id
-                                ? 'gold-gradient text-black-900 border-gold-500'
+                                ? 'gold-gradient text-pink-900 border-gold-500'
                                 : 'border-gold-500/30 text-gray-300 hover:border-gold-500'
                         }`}
                     >

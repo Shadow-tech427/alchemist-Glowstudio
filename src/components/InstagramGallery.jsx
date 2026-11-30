@@ -12,7 +12,7 @@ const InstagramGallery = () => {
     ];
 
     return (
-        <div className="py-12 bg-black-800/30">
+        <div className="py-12 bg-pink-800/30">
             <div className="container mx-auto px-4">
                 <div className="flex items-center justify-center gap-3 mb-8">
                     <FaInstagram className="text-gold-400 text-3xl" />

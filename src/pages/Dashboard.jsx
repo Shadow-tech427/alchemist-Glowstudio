@@ -90,7 +90,7 @@ const Dashboard = () => {
                     {stats.map((stat, index) => {
                         const Icon = stat.icon;
                         return (
-                            <div key={index} className="bg-black-800/50 p-4 rounded-xl border border-gold-500/20">
+                            <div key={index} className="bg-crimson-800 p-4 rounded-xl border border-gold-500/20">
                                 <div className="flex items-center gap-3">
                                     <div className={`p-2 rounded-lg bg-${stat.color}-500/10`}>
                                         <Icon className={`text-${stat.color}-400`} size={18} />
@@ -106,7 +106,7 @@ const Dashboard = () => {
                 </div>
 
                 {/* Recent Appointments */}
-                <div className="bg-black-800/50 p-6 rounded-xl border border-gold-500/20">
+                <div className="bg-crimson-800 p-6 rounded-xl border border-gold-500/20">
                     <div className="flex items-center justify-between mb-6">
                         <h2 className="text-lg font-playfair gold-text font-bold">Recent Appointments</h2>
                         <button className="text-gold-400 text-sm hover:text-gold-300 transition-colors">

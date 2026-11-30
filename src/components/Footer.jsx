@@ -4,7 +4,7 @@ import { FaInstagram, FaFacebook, FaWhatsapp, FaPhone, FaMapMarkerAlt } from "re
 
 const Footer = () => {
     return (
-        <footer className="bg-black-900 border-t border-gold-500/20 py-12 mt-auto">
+        <footer className="bg-pink-900 border-t border-gold-500/20 py-12 mt-auto">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                     {/* Brand */}
